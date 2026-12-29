@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f1419" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="نومي" />
+  <meta name="description" content="احسب أفضل أوقات النوم حسب ساعة الصحيان" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icon.svg" />
+  <link rel="apple-touch-icon" href="icon.svg" />
+  <title>نومي — حاسبة النوم</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">☾</span>
+        <h1>نومي</h1>
+      </div>
+      <p class="subtitle">أحسبلك أنسب وقت تنام فيه</p>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+      <!-- Wake Time Section -->
+      <section class="card input-card">
+        <label for="wake-time" class="label">عايز تصحى الساعة كام؟</label>
+        <div class="time-wrapper">
+          <input type="time" id="wake-time" value="07:00" class="time-input" />
+        </div>
+        <button id="calc-btn" class="btn primary">
+          احسب أوقات النوم
+        </button>
+      </section>
+
+      <!-- Results Section -->
+      <section id="results" class="results hidden">
+        <h2 class="results-title">أنسب أوقات النوم</h2>
+        <p class="results-note">محسوبة على دورات 90 دقيقة + 15 دقيقة عشان تغط</p>
+        <div id="suggestions" class="suggestions"></div>
+      </section>
+
+      <!-- Tips -->
+      <section class="tips card">
+        <h3>نصيحة سريعة</h3>
+        <p>حاول تختار الوقت اللي يناسبك أكتر من غير ما تنام أقل من 6 ساعات. النوم المتقطع أحسن من النوم الطويل المتقطع.</p>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <!--<p>اضغط على ⋮ في كروم ← "تثبيت التطبيق" عشان يبقى أبلكيشن</p>-->
+      <p style="margin-top: 10px; font-size: 0.85rem;">
+        MADE BY <a href="https://www.behance.net/vq_74" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: none; font-weight: bold;">HASSAN MOHAMED</a>
+      </p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .then(reg => console.log('SW registered'))
+          .catch(err => console.log('SW failed', err));
+      });
+    }
+  </script>
+</body>
+</html>

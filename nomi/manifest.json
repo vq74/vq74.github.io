@@ -1,0 +1,20 @@
+{
+  "name": "نومي — حاسبة النوم",
+  "short_name": "نومي",
+  "description": "احسب أفضل أوقات النوم حسب ساعة الصحيان",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f1419",
+  "theme_color": "#0f1419",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
